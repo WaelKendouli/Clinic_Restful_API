@@ -31,10 +31,25 @@ namespace ClinicLogicLayer
             AppointmentID = appointmentID;
         }
 
-        public static async Task<bool> AddNewMedicalRecordAsync(MedicalRecordAggregateDTO aggregate)
+        public static async Task<MedicalRecordDTO> AddNewMedicalRecordAsync(MedicalRecordAggregateDTO aggregate)
         {
-            int NewID = await clsMedicalRecordDA.AddNewMedicalRecordAsync(aggregate);
-            return NewID > 0;
+            try
+            {
+                int NewID = await clsMedicalRecordDA.AddNewMedicalRecordAsync(aggregate);
+                if (NewID < 0)
+                {
+                    throw new Exception("Adding new medical record has failed");
+                }
+                return new MedicalRecordDTO(NewID , aggregate.MedicalRecord.Description ,
+                    aggregate.MedicalRecord.AdditionalNotes , aggregate.MedicalRecord.DoctorID ,
+                    aggregate.MedicalRecord.PatientID , aggregate.MedicalRecord.AppointmentID);
+
+            }
+            catch (Exception e)
+            {
+                return null;
+            }
+            
         }
 
 

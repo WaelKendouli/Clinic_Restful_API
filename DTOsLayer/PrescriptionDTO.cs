@@ -15,11 +15,11 @@ namespace DTOsLayer
         public List<DescribedMedicationDTO> liMedications { get; set; } = new List<DescribedMedicationDTO>(); 
         
 
-        public PrescriptionDTO(int prescriptionID, int medicalRecordID, DateTime issueDate , List<DescribedMedicationDTO> Medications)
+        public PrescriptionDTO(int prescriptionID, int medicalRecordID , List<DescribedMedicationDTO> Medications)
         {
             PrescriptionID = prescriptionID;
             MedicalRecordID = medicalRecordID;
-            IssueDate = issueDate;
+            IssueDate = DateTime.Now;
             liMedications = Medications;
         }
        

@@ -13,9 +13,10 @@ namespace ClinicManagementSystemAPI.Controllers
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<IActionResult> AddMedicalRecord([FromBody] MedicalRecordAggregateDTO record)
         {
-            if (await clsMedicalRecord.AddNewMedicalRecordAsync(record))
+            var NewRecord = await clsMedicalRecord.AddNewMedicalRecordAsync(record);
+            if (NewRecord != null)
             {
-                return Ok("Medical record was saved successfully");
+                return Ok(NewRecord);
             }
             return BadRequest("Medical record saving failed");
         }

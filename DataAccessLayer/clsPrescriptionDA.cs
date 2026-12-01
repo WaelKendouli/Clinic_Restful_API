@@ -12,7 +12,10 @@ namespace DataAccessLayer
     {
         public static async Task<int> AddNewPrescriptionAsync(PrescriptionDTO dto)
         {
-
+            if (dto.liMedications.Count == 0)
+            {
+                throw new Exception("a prescription should containt at least one medication");
+            }
             try
             {
                 var meds = new DataTable();
