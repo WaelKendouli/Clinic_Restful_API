@@ -91,8 +91,11 @@
     <Compile Include="clsMyHash.cs" />
     <Compile Include="clsPatient.cs" />
     <Compile Include="clsPrescription.cs" />
+    <Compile Include="clsPrescriptionDataContainer.cs" />
+    <Compile Include="Interfaces\IF_FileGenerator.cs" />
     <Compile Include="LoggingAuthenticator.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Utility\clsPrescriptionGenerator.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\DataAccessLayer\DataAccessLayer.csproj">

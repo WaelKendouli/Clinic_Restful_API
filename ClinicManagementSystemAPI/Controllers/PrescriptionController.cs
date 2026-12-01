@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using ClinicLogicLayer;
 using DTOsLayer;
+using ClinicLogicLayer.Utility;
 namespace ClinicManagementSystemAPI.Controllers
 {
     [Route("api/Prescription")]
@@ -13,12 +14,23 @@ namespace ClinicManagementSystemAPI.Controllers
             
             var result = await clsPrescription.AddNewPrescriptionAsync(prescriptionDTO);
 
-            if (result)
+            if (result > 0)
             {
-                return Ok("Prescription was added succesfully");
+                return Ok(result);
             }
 
             return BadRequest("Prescription was adding failed");
         }
+
+        [HttpPost("{PrescriptionID:int}/pdf", Name = "TurnPrescriptionToPdf_File")]
+        public async Task<IActionResult> TurnToPDF(int PrescriptionID)
+        {
+            clsPrescriptionDataContainer Data = new clsPrescriptionDataContainer(PrescriptionID);
+            Data.FetchData();
+            clsPrescriptionGenerator generator = new clsPrescriptionGenerator();
+            var PDFResult = generator.Generate(Data);
+            return File(PDFResult, "application/pdf", generator.FileName);
+        }
+
     }
 }

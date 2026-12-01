@@ -68,6 +68,7 @@
     <Compile Include="DoctorDTO.cs" />
     <Compile Include="DosageFormDTO.cs" />
     <Compile Include="EmailSenderDTO.cs" />
+    <Compile Include="Interfaces\IF_GeneratableDTO.cs" />
     <Compile Include="Interfaces\IF_User.cs" />
     <Compile Include="LoginDTO.cs" />
     <Compile Include="LoginTestClassDTO.cs" />
@@ -76,6 +77,8 @@
     <Compile Include="MedicationDTO.cs" />
     <Compile Include="PatientDTO.cs" />
     <Compile Include="PrescriptionDTO.cs" />
+    <Compile Include="PrescriptionPersonalInfoDTO.cs" />
+    <Compile Include="PriscriptionMedicalInfoDTO.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="ServiceDTO.cs" />
     <Compile Include="UserDTO.cs" />

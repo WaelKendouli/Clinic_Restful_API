@@ -23,10 +23,10 @@ namespace ClinicLogicLayer
             EndDate = endDate;
         }
 
-        public static async Task<bool> AddNewPrescriptionAsync(PrescriptionDTO DTO)
+        public static async Task<int> AddNewPrescriptionAsync(PrescriptionDTO DTO)
         {
             int PrescriptionID = await clsPrescriptionDA.AddNewPrescriptionAsync(DTO);
-            return PrescriptionID > 0;
+            return PrescriptionID ;
         }
     }
 }
