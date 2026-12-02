@@ -20,7 +20,7 @@ namespace ClinicLogicLayer
             this._PescriptionID = PrescriptionID;
         }
 
-        public async void FetchData()
+        public async Task FetchData()
         {
             this.PersonalData = await clsPrescriptionDA.GetPersonalDataForPrintingPrescriptionAsync(this._PescriptionID);
             this.liMedications = await clsPrescriptionDA.GetPrescriptionMedicalInfoAsync(this._PescriptionID);

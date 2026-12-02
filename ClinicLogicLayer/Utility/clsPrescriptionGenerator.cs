@@ -36,7 +36,7 @@ namespace ClinicLogicLayer.Utility
                     {
                         page.Size(PageSizes.A4);
                         page.Margin(40);
-                        page.DefaultTextStyle(x => x.FontSize(11).FontFamily("Helvetica"));
+                        page.DefaultTextStyle(x => x.FontSize(11).FontFamily("Lato"));
 
                         page.Header().Column(col =>
                         {
@@ -64,7 +64,8 @@ namespace ClinicLogicLayer.Utility
                                     c.RelativeColumn(2); // frequency
                                     c.RelativeColumn(2); // start
                                     c.RelativeColumn(2); // end
-
+                                    c.RelativeColumn(2); 
+                                    c.RelativeColumn(2);
                                 });
 
                                 table.Header(h =>
@@ -105,7 +106,8 @@ namespace ClinicLogicLayer.Utility
             }
             catch (Exception e)
             {
-                return null;
+                throw new Exception("PDF generation failed", e);
+
             }
         }
     }

@@ -22,11 +22,11 @@ namespace ClinicManagementSystemAPI.Controllers
             return BadRequest("Prescription was adding failed");
         }
 
-        [HttpPost("{PrescriptionID:int}/pdf", Name = "TurnPrescriptionToPdf_File")]
+        [HttpPost("TurnPrescriptionToPdf_File/{PrescriptionID}", Name = "TurnPrescriptionToPdf_File")]
         public async Task<IActionResult> TurnToPDF(int PrescriptionID)
         {
             clsPrescriptionDataContainer Data = new clsPrescriptionDataContainer(PrescriptionID);
-            Data.FetchData();
+            await Data.FetchData();
             clsPrescriptionGenerator generator = new clsPrescriptionGenerator();
             var PDFResult = generator.Generate(Data);
             return File(PDFResult, "application/pdf", generator.FileName);

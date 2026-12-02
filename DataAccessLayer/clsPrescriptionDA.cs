@@ -89,7 +89,7 @@ namespace DataAccessLayer
                             // Safely read and convert every column to string based on your DTO
                             string medicationID = reader.IsDBNull(reader.GetOrdinal("MedicationID")) ? "" : reader.GetInt32(reader.GetOrdinal("MedicationID")).ToString();
                             string dosage = reader.IsDBNull(reader.GetOrdinal("Dosage")) ? "" : reader.GetValue(reader.GetOrdinal("Dosage")).ToString();
-                            string frequency = reader.IsDBNull(reader.GetOrdinal("Frequancy")) ? "" : reader.GetValue(reader.GetOrdinal("Frequancy")).ToString();
+                            string frequency = reader.IsDBNull(reader.GetOrdinal("Frequncy")) ? "" : reader.GetValue(reader.GetOrdinal("Frequncy")).ToString();
 
                             // Formatting Dates (You can change the "yyyy-MM-dd" format to whatever you prefer)
                             string startDate = reader.IsDBNull(reader.GetOrdinal("StartDate")) ? "" : reader.GetDateTime(reader.GetOrdinal("StartDate")).ToString("yyyy-MM-dd");
