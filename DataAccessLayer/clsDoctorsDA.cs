@@ -90,6 +90,56 @@ namespace DataAccessLayer
             }
             return doctors;
         }
+
+        public static async Task<List<ScheduelDTO>> GetDoctorScheduleAsync(int doctorID)
+        {
+            List<ScheduelDTO> schedule = new List<ScheduelDTO>();
+
+            using (SqlConnection conx = new SqlConnection(clsConnection.ConnectionString))
+            using (SqlCommand cmd = new SqlCommand("SP_GetDoctorScheduel", conx))
+            {
+                cmd.CommandType = CommandType.StoredProcedure;
+                cmd.Parameters.AddWithValue("@DoctorID", doctorID);
+
+                try
+                {
+                    await conx.OpenAsync();
+                    using (SqlDataReader reader = await cmd.ExecuteReaderAsync())
+                    {
+                        while (await reader.ReadAsync())
+                        {
+                            // Safely handle nullable fields
+                            var StartTimeOrdinal = reader.GetOrdinal("StartTime");
+                            TimeSpan startTime = reader.IsDBNull(StartTimeOrdinal) ? TimeSpan.Zero : reader.GetTimeSpan(StartTimeOrdinal);
+
+                            var EndTimeOrdinal = reader.GetOrdinal("EndTime");
+                            TimeSpan endTime = reader.IsDBNull(EndTimeOrdinal) ? TimeSpan.Zero : reader.GetTimeSpan(EndTimeOrdinal);
+
+                            int dayOfWeek = reader.GetByte(reader.GetOrdinal("DayOfWeek"));
+
+                            // Create the DTO
+                            ScheduelDTO scheduleItem = new ScheduelDTO(
+                                reader.GetInt32(reader.GetOrdinal("ScheduleID")),
+                                reader.GetInt32(reader.GetOrdinal("DoctorID")),
+                                dayOfWeek,
+                                startTime,
+                                endTime
+                            );
+
+                            schedule.Add(scheduleItem);
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // Handle exception (log it, etc.)
+                    return null;
+                }
+            }
+
+            return schedule;
+        }
+
         public static async Task<bool> UpdateDoctorAsync(int doctorID, string firstName, string lastName, DateTime dateOfBirth, string phone, string email, string address, string gender, string photoURL, int specializationID)
         {
             using (var connection = new SqlConnection(clsConnection.ConnectionString))

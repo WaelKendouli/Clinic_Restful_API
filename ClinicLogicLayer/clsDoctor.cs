@@ -76,6 +76,11 @@ namespace ClinicLogicLayer
             return await clsDoctorsDA.GetSpecialazationsAsync();
         }
 
+        public static async Task<List<ScheduelDTO>> GetDoctorScheduleAsync(int doctorID)
+        {
+            return await clsDoctorsDA.GetDoctorScheduleAsync(doctorID);
+        }
+
         public static async Task<List<us_AppointmentItemDTO>> GetListOfAppointmentsByDoctorIDAsync(int doctorID)
         {
             return await clsDoctorsDA.GetListOfAppointmentsByDoctorIDAsync(doctorID);

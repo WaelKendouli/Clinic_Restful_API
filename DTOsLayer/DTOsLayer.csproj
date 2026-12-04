@@ -80,6 +80,7 @@
     <Compile Include="PrescriptionPersonalInfoDTO.cs" />
     <Compile Include="PriscriptionMedicalInfoDTO.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="ScheduelDTO.cs" />
     <Compile Include="ServiceDTO.cs" />
     <Compile Include="UserDTO.cs" />
     <Compile Include="us_AppointmentItemDTO.cs" />

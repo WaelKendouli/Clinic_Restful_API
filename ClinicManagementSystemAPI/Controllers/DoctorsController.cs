@@ -78,5 +78,16 @@ namespace ClinicManagementSystemAPI.Controllers
             }
             return Ok(appointments);
         }
+        
+        [HttpGet("GetListOfScheduelByDoctorID/{DoctorId}", Name = "GetListOfScheduelByDoctorID")]
+        public async Task<IActionResult> GetListOfScheduelByDoctorID(int DoctorId)
+        {
+            var Scheduels = await clsDoctor.GetDoctorScheduleAsync(DoctorId);
+            if (Scheduels == null)
+            {
+                return BadRequest("Bad request from the client side");
+            }
+            return Ok(Scheduels);
+        }
     }
 }
