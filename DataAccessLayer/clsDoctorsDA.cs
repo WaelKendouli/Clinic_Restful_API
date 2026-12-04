@@ -10,7 +10,59 @@ namespace DataAccessLayer
 {
     public class clsDoctorsDA
     {
+        public static async Task<int> AddNewScheduleRequestAsync(RequestedEditScheduleDTO request)
+        {
+            using (var connection = new SqlConnection(clsConnection.ConnectionString))
+            using (var command = new SqlCommand("SP_AddNewScheduelRequest", connection))
+            {
+                command.CommandType = CommandType.StoredProcedure;
 
+                // Map properties from the DTO
+                command.Parameters.AddWithValue("@DoctorID", request.DoctorID);
+                command.Parameters.AddWithValue("@DayOfWeek", request.DayOfWeek);
+                command.Parameters.AddWithValue("@StartTime", request.StartTime);
+                command.Parameters.AddWithValue("@EndTime", request.EndTime);
+
+                // Safely handle nullable Reason
+                if (string.IsNullOrWhiteSpace(request.Reason))
+                    command.Parameters.AddWithValue("@Reason", DBNull.Value);
+                else
+                    command.Parameters.AddWithValue("@Reason", request.Reason);
+
+                // Output parameter for the new Request ID
+                var outputIdParam = new SqlParameter("@NewID", SqlDbType.Int)
+                {
+                    Direction = ParameterDirection.Output
+                };
+                command.Parameters.Add(outputIdParam);
+
+                try
+                {
+                    await connection.OpenAsync();
+                    await command.ExecuteNonQueryAsync();
+
+                    // Return the newly generated Request ID
+                    if (outputIdParam.Value != DBNull.Value && outputIdParam.Value != null)
+                    {
+                        return (int)outputIdParam.Value;
+                    }
+
+                    return -1;
+                }
+                catch (SqlException ex)
+                {
+                    // Catches the THROW 50001 from the stored procedure 
+                    // (e.g., if the Doctor's schedule doesn't exist)
+                    Console.WriteLine($"SQL Error adding schedule request: {ex.Message}");
+                    return -1;
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine($"Error adding schedule request: {ex.Message}");
+                    return -1;
+                }
+            }
+        }
         public static async Task<List<DoctorDTO>> ShowListOfDoctorsAsListAsync()
         {
             List<DoctorDTO> doctors = new List<DoctorDTO>();

@@ -89,5 +89,16 @@ namespace ClinicManagementSystemAPI.Controllers
             }
             return Ok(Scheduels);
         }
+
+        [HttpPost("RequestEditingScheduel", Name = "RequestEditingScheduel")]
+        public async Task<IActionResult> RequestEditingScheduel([FromBody]RequestedEditScheduleDTO dto)
+        {
+            int ReqID = await clsDoctor.AddNewScheduleRequestAsync(dto);
+            if (ReqID < 0)
+            {
+                return BadRequest("Bad request from the client side");
+            }
+            return Ok("Request was added successfully");
+        }
     }
 }

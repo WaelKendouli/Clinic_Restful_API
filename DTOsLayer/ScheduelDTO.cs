@@ -29,6 +29,14 @@ namespace DTOsLayer
             EndTime = endTime;
         }
 
+        public ScheduelDTO( int doctorID, int dayOfWeek, TimeSpan startTime, TimeSpan endTime)
+        {
+          
+            DoctorID = doctorID;
+            DayOfWeek = dayOfWeek;
+            StartTime = startTime;
+            EndTime = endTime;
+        }
 
     }
 }
